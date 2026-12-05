@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مادة البرمجة لذوي طيف التوحد</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eaf3f8;--card:#d9eaf6;--ink:#27445c;--mut:#587187;--b1:#3f7fb5;--b2:#a4cbe6;--b3:#c9e0f1;--ok:#3d8b73;--line:#bcd5e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);color-scheme:light}
+*,*::before,*::after{box-sizing:inherit}
+:root[data-pg=plan]{--bg:#e4eefa;--card:#d2e4f7}:root[data-pg=act]{--bg:#e4f3ec;--card:#cfe9dc}:root[data-pg=exam]{--bg:#eae7f6;--card:#dad5f0}:root[data-pg=rep]{--bg:#fbeee3;--card:#f5dcc9}:root[data-pg=lib]{--bg:#f8f3da;--card:#f1e6b8}
+.bar{height:14px;background:#ffffffaa;border-radius:10px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .4s}
+.stg{background:#ffffff77;border-radius:14px;padding:12px;margin:10px 0;border-inline-start:6px solid var(--b1)}.stg.dn{border-color:var(--ok);background:#ffffff55}
+.bub{width:180px;height:180px;border-radius:50%;background:#a4cbe6;margin:30px auto;animation:br 8s ease-in-out infinite}@keyframes br{0%,100%{transform:scale(.55)}50%{transform:scale(1)}}@media (prefers-reduced-motion:reduce){.bub{animation:none}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Tajawal',Tahoma,Arial,sans-serif;font-size:18px;line-height:1.7;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+header{background:linear-gradient(135deg,#b9d9f0,#cdeadf);color:#1f3d57;padding:18px 16px 22px;border-radius:0 0 26px 26px;text-align:center}
+header .logo{display:inline-block;background:#ffffff99;border-radius:30px;padding:2px 16px;font-weight:700;font-size:16px}
+header h1{margin:6px 0 0;font-size:clamp(22px,5vw,32px);font-weight:800}
+main{max-width:960px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+h2{margin:0 0 10px;font-size:24px}h3{margin:0 0 6px;font-size:19px}
+p{margin:4px 0}.mut{color:var(--mut);font-size:16px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:14px}
+.big{display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 10px;border:3px solid var(--b2);border-radius:20px;background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:20px;cursor:pointer}
+.big .ic{font-size:44px;line-height:1}
+.big:hover,.big:focus-visible{background:var(--b3)}
+button,.btn{font:inherit;font-weight:700;font-size:17px;border:0;border-radius:12px;padding:10px 18px;background:var(--b1);color:#fff;cursor:pointer;display:inline-block}
+button.alt,.btn.alt{background:var(--b3);color:var(--ink)}
+button.ok{background:var(--ok)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f2b84b;outline-offset:2px}
+input[type=text],input[type=url],select,textarea{font:inherit;width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 160px}.row>button,.row>.btn{flex:0 0 auto}
+.rings{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.ring svg{width:96px;height:96px;transform:rotate(90deg) scaleX(-1)}
+.ring text{transform:rotate(-90deg) scaleY(-1);transform-origin:44px 44px}
+.ring b{display:block;font-size:15px}
+.lesson{display:flex;gap:12px;align-items:center;justify-content:space-between;border:2px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px;background:#ffffff77}
+nav{position:fixed;inset:auto 0 0 0;background:#f1f7fa;border-top:2px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{background:none;color:var(--mut);display:flex;flex-direction:column;align-items:center;font-size:12px;padding:4px 6px;border-radius:10px;flex:1}
+nav button span{font-size:22px;line-height:1.2}
+nav button.on{color:var(--b1);background:var(--b3)}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line)}
+.chk input{width:24px;height:24px;margin-top:5px;accent-color:var(--b1)}
+.opt{display:block;width:100%;text-align:right;margin:8px 0;background:#ffffff88;color:var(--ink);border:2px solid var(--b2)}
+.opt.good{background:#dff3ea;border-color:var(--ok)}.opt.soft{background:#fff4dc;border-color:#f2b84b}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair button{background:#ffffff88;color:var(--ink);border:2px solid var(--b2);margin-bottom:8px;font-size:16px}
+.pair button.sel{background:var(--b3);border-color:var(--b1)}.pair button.done{background:#dff3ea;border-color:var(--ok)}
+.status{font-size:15px;font-weight:700}.status.s{color:var(--ok)}
+#modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;z-index:20;padding:12px}
+#modal.show{display:flex}#modal .in{background:#fff;border-radius:16px;width:100%;max-width:900px;height:88vh;display:flex;flex-direction:column;padding:10px;gap:8px}
+#modal iframe,#modal video{flex:1;width:100%;border:0;border-radius:10px;background:#eef}
+#toast{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--ok);color:#fff;padding:10px 20px;border-radius:30px;font-weight:700;z-index:30;display:none}
+table{width:100%;border-collapse:collapse;font-size:16px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:right}
+</style>
+</head>
+<body>
+<header><span class="logo">🧑‍🏫 مساعد المعلم</span><h1>مادة البرمجة لذوي طيف التوحد</h1><div style="font-weight:800;font-size:clamp(20px,4.5vw,26px);margin:6px 0">مرحباً طلابي الأعزاء 👋</div><div>الصف الثاني الثانوي</div></header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<div id="toast"></div>
+<div id="modal"><div class="in"><div id="mbody" style="flex:1;display:flex"></div><button onclick="closeM()">⬅️ رجوع</button></div></div>
+<script>
+const LESSONS=[
+{n:'تقنيات التشفير والمصادقة',goals:['يعرّف التشفير بكلمات بسيطة','يفرّق بين التشفير والمصادقة','يذكر مثالاً لكلمة مرور قوية'],
+terms:[['التشفير','تحويل الرسالة لرموز لا يفهمها إلا صاحبها'],['المصادقة','التأكد من هوية المستخدم'],['كلمة المرور القوية','حروف وأرقام ورموز يصعب تخمينها'],['المفتاح','سر يُستخدم لفتح الرسالة المشفرة']],
+q:[['ما هو التشفير؟',['تحويل البيانات لرموز غير مفهومة','مسح البيانات','طباعة البيانات'],0],['المصادقة تعني؟',['حذف الحساب','التأكد من هوية المستخدم','تغيير لون الشاشة'],1],['أي كلمة مرور أقوى؟',['123456','اسمي','Mk#92!tR7'],2],['ما فائدة المفتاح في التشفير؟',['فتح الرسالة المشفرة','تسريع الإنترنت','تلوين الصفحة'],0]]},
+{n:'تصميم آمان الشبكات',goals:['يعرّف الشبكة والجدار الناري','يفهم فكرة الحماية على طبقات','يذكر طريقة لحماية شبكة المنزل'],
+terms:[['الجدار الناري','حارس يمنع الدخول غير المسموح للشبكة'],['الشبكة','أجهزة متصلة ببعضها'],['الحماية متعددة الطبقات','أكثر من وسيلة حماية معاً'],['VPN','نفق آمن لنقل البيانات']],
+q:[['وظيفة الجدار الناري؟',['منع الدخول غير المسموح','زيادة الصوت','حفظ الصور'],0],['الشبكة هي؟',['برنامج رسم','أجهزة متصلة ببعضها','لعبة'],1],['ما معنى الحماية متعددة الطبقات؟',['وسيلة واحدة فقط','لا حماية','أكثر من وسيلة حماية معاً'],2],['الـ VPN يوفّر؟',['اتصالاً آمناً','شاشة أكبر','ذاكرة أكثر'],0]]},
+{n:'استجابة الحوادث وإدارتها',goals:['يعرف ما هو الحادث الأمني','يرتب خطوات الاستجابة','يعرف لمن يبلّغ عند المشكلة'],
+terms:[['الحادث الأمني','أمر غير عادي يهدد الأجهزة أو البيانات'],['الإبلاغ','إخبار المسؤول فوراً بالمشكلة'],['العزل','فصل الجهاز المصاب عن الشبكة'],['النسخ الاحتياطي','نسخة من الملفات للرجوع إليها']],
+q:[['أول خطوة عند ملاحظة مشكلة؟',['الإبلاغ عنها','تجاهلها','نشرها'],0],['ما هو العزل؟',['حذف الجهاز','فصل الجهاز المصاب عن الشبكة','تنظيف الشاشة'],1],['النسخ الاحتياطي يفيد في؟',['زيادة الضوضاء','تغيير الاسم','استرجاع الملفات'],2],['الحادث الأمني هو؟',['أمر يهدد البيانات','هدية','لون جديد'],0]]}];
+const $=s=>document.querySelector(s);
+const ls={get:(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const dbp=new Promise(r=>{try{const q=indexedDB.open('autism-prog',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
+const idb=(m,k,v)=>dbp.then(d=>new Promise(res=>{if(!d)return res(m==='get'?null:false);try{const s=d.transaction('f',m==='get'?'readonly':'readwrite').objectStore('f');const q=m==='get'?s.get(k):m==='put'?s.put(v,k):s.delete(k);q.onsuccess=()=>res(m==='get'?q.result:true);q.onerror=()=>res(m==='get'?null:false)}catch(e){res(m==='get'?null:false)}}));
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PAGES=[['home','🏠','الرئيسية'],['plan','📝','خطة الدرس'],['act','🧩','النشاط'],['exam','✅','الاختبار'],['rep','📊','التقارير'],['lib','📚','المحتوى']];
+let cur='home',hist=['home'];
+$('#nav').innerHTML=PAGES.map(p=>`<button data-p="${p[0]}"><span>${p[1]}</span>${p[2]}</button>`).join('');
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.p)};
+function go(p,back){if(!back&&p!==cur)hist.push(p);cur=p;document.documentElement.dataset.pg=p;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));({home,plan,act,exam,rep,lib})[p]();scrollTo(0,0)}
+function backBtn(){return cur==='home'?'':`<button class="alt" onclick="goBack()" style="margin-bottom:12px">⬅️ رجوع</button>`}
+function goBack(){hist.pop();go(hist[hist.length-1]||'home',true)}
+const stats=()=>{const pl=ls.get('plans',{}),ac=ls.get('acts',[]),ex=ls.get('exams',[]);const avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y.pct,0)/a.length):0;return{plans:Object.keys(pl).length,pp:Math.round(Object.keys(pl).length/3*100),ap:avg(ac),ep:avg(ex),ac,ex,pl}};
+function ring(p,t,c){const L=2*Math.PI*36;return`<div class="ring"><svg viewBox="0 0 88 88"><circle cx="44" cy="44" r="36" fill="none" stroke="#dcedfb" stroke-width="9"/><circle cx="44" cy="44" r="36" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${L*p/100} ${L}"/><text x="44" y="50" text-anchor="middle" font-size="18" font-weight="800" fill="#1e3a5f">${p}%</text></svg><b>${t}</b></div>`}
+function home(){const s=stats();$('#app').innerHTML=`
+<div class="grid4"><button class="big" onclick="go('plan')"><span class="ic">📝</span>إنشاء خطة درس</button><button class="big" onclick="go('act')"><span class="ic">🧩</span>توليد نشاط تفاعلي</button><button class="big" onclick="go('exam')"><span class="ic">✅</span>إنشاء اختبار</button><button class="big" onclick="go('rep')"><span class="ic">📊</span>تقارير الطلاب</button></div>
+<div class="card"><h3>إحصائيات</h3><div class="rings">${ring(s.pp,'الخطط','#2f80c9')}${ring(s.ap,'الأنشطة','#3a9d7a')}${ring(s.ep,'الاختبارات','#7a6fd0')}</div></div>
+<div class="card"><h3>أحدث الدروس</h3>${LESSONS.map((l,i)=>`<div class="lesson"><div><b>الدرس ${['الأول','الثاني','الثالث'][i]}</b><p>${l.n}</p></div><button onclick="openLesson('${l.n}')">فتح</button></div>`).join('')}</div>
+<button class="alt" onclick="go('lib')" style="width:100%">📚 الكتاب والعروض والفيديوهات والاختبارات</button><button class="alt" onclick="breathe()" style="width:100%;margin-top:10px">🫧 تنفس معي (ركن الهدوء)</button>`}
+function openLesson(n){window.sel=n;go('plan')}
+function lessonPicker(id,btn,label){return`<div class="card"><label for="${id}"><b>اكتب اسم الدرس (أو اختر)</b></label><div class="row" style="margin-top:8px"><input type="text" id="${id}" list="dl" value="${esc(window.sel||'')}" placeholder="مثال: تقنيات التشفير والمصادقة"><button onclick="${btn}()">${label}</button></div><datalist id="dl">${LESSONS.map(l=>`<option value="${l.n}">`).join('')}</datalist></div>`}
+const findL=n=>LESSONS.find(l=>l.n===n.trim());
+function dataFor(n){const l=findL(n);if(l)return l;return{n,goals:[`يتعرف الطالب على معنى «${n}»`,'يذكر مثالاً من حياته','ينفذ نشاطاً بسيطاً عن الدرس'],terms:[[n,'موضوع الدرس الأساسي'],['المثال','شيء يوضح الفكرة'],['التطبيق','استخدام الفكرة عملياً'],['المراجعة','تذكّر ما تعلمناه']],q:[[`موضوع درسنا اليوم هو؟`,[n,'الرسم','الرياضة'],0],['المثال يساعدنا على؟',['فهم الفكرة','النوم','اللعب فقط'],0],['بعد الدرس نقوم بـ؟',['المراجعة','الهروب','لا شيء'],0]]}}
+function plan(){$('#app').innerHTML=backBtn()+`<h2>📝 إنشاء خطة درس</h2>`+lessonPicker('pl','genPlan','✨ إنشاء الخطة')+`<div id="out"></div><div id="saved"></div>`;showSaved();if(window.sel)genPlan()}
+function genPlan(){const n=$('#pl').value.trim();if(!n)return toast('اكتب اسم الدرس أولاً');window.sel=n;const d=dataFor(n);const steps=[['ترحيب وجدول مصوّر لخطوات الحصة','5 دقائق'],['تمهيد هادئ بصورة أو فيديو قصير عن «'+n+'»','5 دقائق'],['شرح الفكرة بخطوات قصيرة وكلمات بسيطة','10 دقائق'],['نشاط تفاعلي (مطابقة المصطلحات)','10 دقائق'],['استراحة هادئة (تنفس / ركن الهدوء)','3 دقائق'],['اختبار قصير بدون ضغط وبتشجيع','7 دقائق'],['تعزيز إيجابي وإنهاء الحصة','5 دقائق']];const saved=(ls.get('plans',{})[n]||{}).done||[];$('#out').innerHTML=`<div class="card"><h3>أهداف الدرس</h3>${d.goals.map(g=>`<p>🎯 ${esc(g)}</p>`).join('')}</div><div class="card"><h3>خطوات الحصة (علّم ما تم تنفيذه)</h3>${steps.map((s,i)=>`<label class="chk"><input type="checkbox" data-i="${i}" ${saved.includes(i)?'checked':''}><span>${esc(s[0])} <span class="mut">— ${s[1]}</span></span></label>`).join('')}</div><div class="card"><h3>ملاحظاتي</h3><textarea id="pn" rows="3" placeholder="اكتب ملاحظاتك هنا">${esc((ls.get('plans',{})[n]||{}).note||'')}</textarea></div><div class="row"><button class="ok" onclick="savePlan()">💾 حفظ الخطة</button><button class="alt" onclick="print()">🖨️ طباعة</button></div>`}
+function savePlan(){const n=$('#pl').value.trim();const done=[...document.querySelectorAll('#out input[type=checkbox]')].filter(c=>c.checked).map(c=>+c.dataset.i);const p=ls.get('plans',{});p[n]={done,note:$('#pn').value,t:Date.now()};ls.set('plans',p)?toast('تم حفظ الخطة ✓'):toast('تعذر الحفظ');showSaved()}
+function showSaved(){const p=ls.get('plans',{}),k=Object.keys(p);const e=$('#saved');if(e)e.innerHTML=k.length?`<div class="card"><h3>خططي المحفوظة</h3>${k.map(n=>`<div class="lesson"><span>${esc(n)}</span><span class="row" style="flex:0"><button onclick="openLesson('${esc(n)}')">فتح</button><button class="alt" onclick="delPlan('${esc(n)}')">🗑️</button></span></div>`).join('')}</div>`:''}
+function delPlan(n){const p=ls.get('plans',{});delete p[n];ls.set('plans',p);showSaved();toast('تم الحذف')}
+let M=null;
+function act(){$('#app').innerHTML=backBtn()+`<h2>🧩 توليد نشاط تفاعلي</h2>`+lessonPicker('al','genAct','✨ توليد النشاط')+`<div id="out"></div>`;if(window.sel)genAct()}
+function genAct(){const n=$('#al').value.trim();if(!n)return toast('اكتب اسم الدرس أولاً');window.sel=n;const d=dataFor(n);M={n,t:d.terms,sel:null,done:new Set(),tries:0};drawAct()}
+function drawAct(){const m=M,ord=m.t.map((_,i)=>i).reverse();$('#out').innerHTML=`<div class="card"><h3>طابق كل مصطلح مع معناه</h3><p class="mut">اضغط على المصطلح ثم على معناه.</p><div class="pair"><div>${m.t.map((t,i)=>`<button style="width:100%" class="${m.done.has(i)?'done':m.sel===i?'sel':''}" onclick="pickT(${i})">${esc(t[0])}</button>`).join('')}</div><div>${ord.map(i=>`<button style="width:100%" class="${m.done.has(i)?'done':''}" onclick="pickD(${i})">${esc(m.t[i][1])}</button>`).join('')}</div></div><p id="fb" class="mut">${m.done.size===m.t.length?'🌟 أحسنت! أنهيت النشاط':''}</p></div>`}
+function pickT(i){if(M.done.has(i))return;M.sel=i;drawAct()}
+function pickD(i){if(M.sel===null)return toast('اختر المصطلح أولاً');M.tries++;if(M.sel===i){M.done.add(i);M.sel=null;drawAct();if(M.done.size===M.t.length){const a=ls.get('acts',[]);a.push({n:M.n,pct:Math.max(0,Math.round(M.t.length/M.tries*100)),t:Date.now()});ls.set('acts',a);toast('تم حفظ نتيجة النشاط ✓')}}else{M.sel=null;drawAct();$('#fb').textContent='حاول مرة أخرى، أنت تستطيع 💙'}}
+let E=null;
+function exam(){$('#app').innerHTML=backBtn()+`<h2>✅ إنشاء اختبار</h2>`+lessonPicker('el','genExam','✨ إنشاء الاختبار')+`<div id="out"></div>`;if(window.sel)genExam()}
+function genExam(){const n=$('#el').value.trim();if(!n)return toast('اكتب اسم الدرس أولاً');window.sel=n;E={n,q:dataFor(n).q,i:0,s:0,ans:false};drawQ()}
+function drawQ(){const e=E;if(e.i>=e.q.length){const pct=Math.round(e.s/e.q.length*100);const a=ls.get('exams',[]);a.push({n:e.n,pct,t:Date.now()});ls.set('exams',a);$('#out').innerHTML=`<div class="card" style="text-align:center"><h2>${'⭐'.repeat(Math.max(1,Math.round(pct/34)))} أحسنت!</h2><p>نتيجتك ${e.s} من ${e.q.length} (${pct}%)</p><p class="mut">تم حفظ النتيجة في التقارير ✓</p><button onclick="genExam()">🔁 إعادة الاختبار</button></div>`;return}
+const q=e.q[e.i];$('#out').innerHTML=`<div class="card"><p class="mut">سؤال ${e.i+1} من ${e.q.length}</p><h3>${esc(q[0])}</h3>${q[1].map((o,k)=>`<button class="opt" onclick="ansQ(${k},this)">${esc(o)}</button>`).join('')}<p id="fb"></p></div>`;e.ans=false}
+function ansQ(k,b){if(E.ans)return;E.ans=true;const q=E.q[E.i];const bs=document.querySelectorAll('.opt');bs[q[2]].classList.add('good');if(k===q[2]){E.s++;$('#fb').textContent='ممتاز! إجابة صحيحة 🌟'}else{b.classList.add('soft');$('#fb').textContent='لا بأس، الإجابة الصحيحة باللون الأخضر 💙'}setTimeout(()=>{E.i++;drawQ()},1600)}
+function rep(){const s=stats();const rows=[...s.ac.map(x=>['نشاط',x]),...s.ex.map(x=>['اختبار',x])].sort((a,b)=>b[1].t-a[1].t);$('#app').innerHTML=backBtn()+`<h2>📊 التقارير والإحصائيات</h2><div class="card"><div class="rings">${ring(s.pp,'الخطط','#2f80c9')}${ring(s.ap,'الأنشطة','#3a9d7a')}${ring(s.ep,'الاختبارات','#7a6fd0')}</div></div><div class="card"><h3>سجل النتائج</h3>${rows.length?`<table><tr><th>النوع</th><th>الدرس</th><th>النتيجة</th><th>التاريخ</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1].n)}</td><td>${r[1].pct}%</td><td>${new Date(r[1].t).toLocaleDateString('ar-EG')}</td></tr>`).join('')}</table>`:'<p class="mut">لا توجد نتائج بعد. ابدأ بنشاط أو اختبار.</p>'}</div><button class="alt" onclick="if(confirm('مسح كل النتائج والخطط؟')){['plans','acts','exams'].forEach(k=>localStorage.removeItem(k));rep()}">🗑️ مسح النتائج</button>`}
+function slot(key,title,acc,ic){return`<div class="card"><div class="row"><div><b>${ic} ${title}</b> <span class="status" id="st-${key}">…</span></div><span class="row" style="flex:0 0 auto;flex-wrap:nowrap"><label class="btn">⬆️ رفع<input type="file" accept="${acc}" hidden data-up="${key}"></label><button class="alt" data-view="${key}">👁️ عرض</button><button class="alt" data-del="${key}">🗑️</button></span></div></div>`}
+function lib(){const links=ls.get('links',[{},{},{},{}]);$('#app').innerHTML=backBtn()+`<h2>📚 المحتوى</h2><p class="mut">كل ما ترفعه يُحفظ تلقائياً في هذا المتصفح ويبقى بعد الخروج.</p><h3>📖 كتاب المادة</h3>${slot('book','كتاب المادة (PDF)','.pdf,application/pdf','📖')}<h3>🖼️ العروض التقديمية</h3>${[1,2,3].map(i=>slot('ppt'+i,'العرض '+i,'.pptx,.ppt,.pdf','🖼️')).join('')}<h3>🎬 فيديوهات الشرح</h3>${[1,2,3].map(i=>slot('vid'+i,'فيديو '+i,'video/*','🎬')).join('')}<h3>🔗 روابط الاختبارات</h3>${[0,1,2,3].map(i=>`<div class="card"><div class="row"><input type="text" id="ln${i}" placeholder="اسم الاختبار ${i+1}" value="${esc(links[i].n||'')}"><input type="url" id="lu${i}" dir="ltr" placeholder="https://..." value="${esc(links[i].u||'')}"><button class="ok" onclick="saveLink()">💾 حفظ</button><button class="alt" onclick="openLink(${i})">🔗 فتح</button></div></div>`).join('')}<button class="ok" style="width:100%" onclick="saveLink()">💾 حفظ المحتوى</button>`;
+['book','ppt1','ppt2','ppt3','vid1','vid2','vid3'].forEach(refresh)}
+async function refresh(k){const f=await idb('get',k);const e=$('#st-'+k);if(!e)return;e.className='status'+(f?' s':'');e.textContent=f?'✓ محفوظ: '+(f.name||'ملف'):'لم يُرفع بعد'}
+function saveLink(){const a=[0,1,2,3].map(i=>({n:$('#ln'+i).value.trim(),u:$('#lu'+i).value.trim()}));ls.set('links',a)?toast('تم حفظ المحتوى ✓'):toast('تعذر الحفظ')}
+function openLink(i){let u=$('#lu'+i).value.trim();if(!u)return toast('أضف الرابط أولاً');if(!/^https?:\/\//.test(u))u='https://'+u;saveLink();window.open(u,'_blank','noopener')}
+document.addEventListener('change',async e=>{const k=e.target.dataset&&e.target.dataset.up;if(!k)return;const f=e.target.files[0];if(!f)return;$('#st-'+k).textContent='جارٍ الحفظ…';const ok=await idb('put',k,f);toast(ok?'تم رفع الملف وحفظه ✓':'تعذر الحفظ (المساحة ممتلئة؟)');refresh(k)});
+document.addEventListener('click',async e=>{const v=e.target.dataset&&e.target.dataset.view,d=e.target.dataset&&e.target.dataset.del;if(d){if(confirm('حذف هذا الملف؟')){await idb('del',d);toast('تم الحذف');refresh(d)}}
+if(v){const f=await idb('get',v);if(!f)return toast('ارفع ملفاً أولاً');const u=URL.createObjectURL(f);const isV=(f.type||'').startsWith('video');const isP=f.type==='application/pdf'||/\.pdf$/i.test(f.name);if(isV)$('#mbody').innerHTML=`<video src="${u}" controls></video>`;else if(isP)$('#mbody').innerHTML=`<iframe src="${u}"></iframe>`;else{$('#mbody').innerHTML=`<div style="margin:auto;text-align:center"><p>لا يمكن عرض هذا النوع داخل الصفحة.</p><a class="btn" href="${u}" download="${esc(f.name)}">⬇️ تحميل الملف</a></div>`}$('#modal').classList.add('show')}});
+function closeM(){$('#modal').classList.remove('show');$('#mbody').innerHTML=''}
+let TI;
+function breathe(){$('#mbody').innerHTML='<div style="margin:auto;text-align:center"><h2>🫧 تنفس ببطء مع الدائرة</h2><div class="bub"></div><p class="mut">كبرت الدائرة: شهيق. صغرت: زفير.</p></div>';$('#modal').classList.add('show')}
+function tmr(i,m){clearInterval(TI);let s=m*60;const e=$('#tm'+i);const f=()=>{e.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s--<=0){clearInterval(TI);e.textContent='✓ انتهى الوقت'}};f();TI=setInterval(f,1000)}
+function prog(){const c=[...document.querySelectorAll('#out input[data-i]')];const k=c.filter(x=>x.checked).length;c.forEach(x=>$('#s'+x.dataset.i).classList.toggle('dn',x.checked));$('#pg').style.width=Math.round(k/c.length*100)+'%';$('#pt').textContent='أنجزت '+k+' من '+c.length+' مراحل'}
+function genPlan(){const n=$('#pl').value.trim();if(!n)return toast('اكتب اسم الدرس أولاً');window.sel=n;const d=dataFor(n),sv=ls.get('plans',{})[n]||{},dn=sv.done||[],tn=d.terms.map(t=>t[0]).join('، ');
+const S=planFor(n,tn)||[['التهيئة','5',`يرحب بالطلاب ويعرض الجدول المصوّر لخطوات الحصة.`,`يشير إلى الصورة التي تمثل بداية الحصة ويجلس في مكانه.`,`جدول مصوّر + بطاقة «الآن / ثم»`],
+['التمهيد','5',`يعرض صورة أو فيديو قصيراً عن «${n}» ويسأل سؤالاً واحداً بسيطاً.`,`يجيب بالكلام أو بالإشارة أو باختيار صورة.`,`صور وفيديو شرح قصير (من قسم المحتوى)`],
+['الشرح','10',`يشرح المفاهيم: ${tn} — مفهوم واحد في كل خطوة وبجمل قصيرة.`,`يستمع ويكرر الكلمة ويضع البطاقة المناسبة.`,`بطاقات مصوّرة + أمثلة من الحياة + العرض التقديمي`],
+['النشاط التفاعلي','10',`يشغّل نشاط المطابقة ويشجع كل محاولة.`,`يطابق المصطلح بمعناه على الشاشة.`,`<button class="alt" onclick="go('act')">🧩 فتح النشاط</button>`],
+['استراحة هادئة','3',`يتيح ركن الهدوء ويتجنب أي مثيرات.`,`يتنفس ببطء أو يختار نشاطاً مريحاً.`,`<button class="alt" onclick="breathe()">🫧 تنفس معي</button>`],
+['التقويم','7',`يقدم اختباراً قصيراً بدون ضغط ويشجع كل إجابة.`,`يجيب عن الأسئلة بالاختيار.`,`<button class="alt" onclick="go('exam')">✅ فتح الاختبار</button>`],
+['الختام والتعزيز','5',`يلخص الدرس في جملتين ويقدم التعزيز الإيجابي ويعلن الواجب.`,`يختار مكافأته ويرتب أدواته استعداداً للانصراف.`,`ملصقات وجدول التعزيز`]];
+$('#out').innerHTML=`<div class="card"><h3>📋 خطة درس: ${esc(n)}</h3><p>🏫 الصف الثاني الثانوي — مادة البرمجة</p><p>👥 الفئة: طلاب طيف التوحد &nbsp; ⏱️ المدة: 45 دقيقة</p>${infoFor(n)}<div class="bar"><i id="pg"></i></div><p class="mut" id="pt"></p></div>`+S.map((s,i)=>`<div class="stg" id="s${i}"><label class="chk" style="border:0"><input type="checkbox" data-i="${i}" onchange="prog()" ${dn.includes(i)?'checked':''}><b>${i+1}. ${s[0]} (${s[1]} دقائق)</b></label><p>👩‍🏫 <b>المعلم:</b> ${s[2]}</p><p>🧒 <b>الطالب:</b> ${s[3]}</p><p>🖼️ <b>الدعم:</b> ${s[4]}</p><div class="row"><button class="alt" onclick="tmr(${i},${s[1]})">⏱️ ابدأ المؤقت</button><b id="tm${i}"></b></div></div>`).join('')+`<div class="card"><h3>🧰 الوسائل التعليمية</h3><textarea id="pm" rows="2">${esc(sv.mat||matFor(n)||'جدول مصوّر، بطاقات مصوّرة، شاشة عرض، منصة مساعد المعلم')}</textarea></div><div class="card"><h3>🏠 الواجب</h3><textarea id="ph" rows="2" placeholder="اكتب الواجب هنا">${esc(sv.hw||hwFor(n))}</textarea></div><div class="card"><h3>📝 ملاحظاتي</h3><textarea id="pn" rows="3" placeholder="اكتب ملاحظاتك هنا">${esc(sv.note||'')}</textarea></div><div class="row"><button class="ok" onclick="savePlan()">💾 حفظ الخطة</button><button class="alt" onclick="print()">🖨️ طباعة</button></div>`;prog()}
+function savePlan(){const n=$('#pl').value.trim();if(!n)return toast('اكتب اسم الدرس أولاً');const done=[...document.querySelectorAll('#out input[data-i]')].filter(c=>c.checked).map(c=>+c.dataset.i);const p=ls.get('plans',{});p[n]={done,note:$('#pn').value,mat:$('#pm').value,hw:$('#ph').value,t:Date.now()};ls.set('plans',p)?toast('تم حفظ الخطة ✓'):toast('تعذر الحفظ');showSaved()}
+function act(){$('#app').innerHTML=backBtn()+`<h2>🧩 توليد نشاط تفاعلي</h2>`+lessonPicker('al','genAct','✨ توليد النشاط')+`<div id="kind"></div><div id="out"></div>`;if(window.sel)genAct()}
+function genAct(){const n=$('#al').value.trim();if(!n)return toast('اكتب اسم الدرس أولاً');window.sel=n;M={n,t:dataFor(n).terms,sel:null,done:new Set(),tries:0};$('#kind').innerHTML=`<div class="row" style="margin-bottom:12px">${[['m','🧩 مطابقة'],['tf','✔️ صح أم خطأ'],['ord','🔢 رتّب الخطوات'],['fc','🃏 بطاقات']].map(k=>`<button class="alt" onclick="mode('${k[0]}')">${k[1]}</button>`).join('')}</div>`;mode('m')}
+function mode(k){M.sel=null;M.done=new Set();M.tries=0;({m:drawAct,tf:tfStart,ord:ordStart,fc:fcStart})[k]()}
+function finishAct(p){const a=ls.get('acts',[]);a.push({n:M.n,pct:p,t:Date.now()});ls.set('acts',a);toast('تم حفظ نتيجة النشاط ✓')}
+function tfStart(){const t=M.t;M.tf=t.map((x,i)=>[`«${x[0]}» معناها: ${i%2===0?x[1]:t[(i+1)%t.length][1]}`,i%2===0]);M.i=0;M.s=0;tfDraw()}
+function tfDraw(){if(M.i>=M.tf.length){const p=Math.round(M.s/M.tf.length*100);finishAct(p);$('#out').innerHTML=`<div class="card" style="text-align:center"><h2>${'⭐'.repeat(Math.max(1,Math.round(p/34)))} أحسنت!</h2><p>أجبت صح ${M.s} من ${M.tf.length}</p><button onclick="mode('tf')">🔁 مرة أخرى</button></div>`;return}const q=M.tf[M.i];$('#out').innerHTML=`<div class="card"><p class="mut">عبارة ${M.i+1} من ${M.tf.length}</p><h3>${esc(q[0])}</h3><div class="row"><button class="ok" onclick="tfAns(true)">✔️ صح</button><button onclick="tfAns(false)" style="background:#b9704d">✖️ خطأ</button></div><p id="fb"></p></div>`;M.lock=false}
+function tfAns(v){if(M.lock)return;M.lock=true;const ok=M.tf[M.i][1]===v;if(ok)M.s++;$('#fb').textContent=ok?'ممتاز! إجابة صحيحة 🌟':'لا بأس، لنجرب التالي 💙';setTimeout(()=>{M.i++;tfDraw()},1300)}
+const STEPS=[['أكتب الرسالة','أشفّرها بالمفتاح','أرسلها','المستلم يفك التشفير'],['أحدد أجهزة الشبكة','أضع الجدار الناري','أفعّل كلمة مرور قوية','أراقب الشبكة'],['ألاحظ المشكلة','أبلّغ المسؤول','أعزل الجهاز المصاب','أسترجع النسخة الاحتياطية']];
+function ordStart(){const i=LESSONS.findIndex(l=>l.n===M.n);M.st=i>=0?STEPS[i]:['أستمع للشرح','أنظر للمثال','أطبق النشاط','أراجع ما تعلمت'];M.pick=[];M.tries=0;ordDraw()}
+function ordDraw(){const st=M.st;$('#out').innerHTML=`<div class="card"><h3>رتّب الخطوات من الأولى إلى الأخيرة</h3><p class="mut">اضغط على الخطوات بالترتيب الصحيح.</p>${[2,0,3,1].map(i=>`<button class="opt ${M.pick.includes(i)?'good':''}" onclick="ordPick(${i})">${M.pick.includes(i)?(M.pick.indexOf(i)+1)+'. ':''}${esc(st[i])}</button>`).join('')}<p id="fb"></p></div>`}
+function ordPick(i){if(M.pick.includes(i))return;M.tries++;if(i===M.pick.length){M.pick.push(i);ordDraw();if(M.pick.length===M.st.length){finishAct(Math.round(M.st.length/M.tries*100));$('#fb').textContent='🌟 أحسنت! رتبت الخطوات كلها'}}else{ordDraw();$('#fb').textContent='حاول مرة أخرى، أنت تستطيع 💙'}}
+function fcStart(){M.i=0;M.fl=false;fcDraw()}
+function fcDraw(){const t=M.t[M.i];$('#out').innerHTML=`<div class="card" style="text-align:center"><p class="mut">بطاقة ${M.i+1} من ${M.t.length}</p><button class="opt" style="font-size:24px;min-height:140px;text-align:center" onclick="M.fl=!M.fl;fcDraw()">${M.fl?esc(t[1]):esc(t[0])}<br><small class="mut">${M.fl?'المعنى':'اضغط لقلب البطاقة'}</small></button><div class="row"><button class="alt" onclick="fcGo(-1)">السابقة</button><button class="ok" onclick="fcGo(1)">التالية</button></div></div>`}
+function fcGo(d){M.i=Math.max(0,M.i+d);M.fl=false;if(M.i>=M.t.length){finishAct(100);$('#out').innerHTML=`<div class="card" style="text-align:center"><h2>🌟 أحسنت! راجعت كل البطاقات</h2><button onclick="mode('fc')">🔁 من البداية</button></div>`;return}fcDraw()}
+const QS=[[['ما هو التشفير؟',['حذف البيانات','تحويل البيانات لرموز لا يفهمها إلا من يملك المفتاح','طباعة البيانات'],1,'التشفير يخفي معنى الرسالة حتى لا يقرأها إلا الشخص المصرّح له.'],['المصادقة تعني؟',['التأكد من هوية المستخدم','تسريع الجهاز','ضغط الملفات'],0,'المصادقة تجيب عن سؤال: هل أنت فعلاً صاحب الحساب؟'],['أي كلمة مرور هي الأقوى؟',['123456','اسمي','Mk#92!tR7'],2,'القوية فيها حروف كبيرة وصغيرة وأرقام ورموز ويصعب تخمينها.'],['ما فائدة المفتاح في التشفير؟',['فتح الرسالة المشفرة','تلوين الرسالة','تسريع الإنترنت'],0,'بدون المفتاح الصحيح لا يمكن فك التشفير.'],['أي مثال يمثل المصادقة بخطوتين؟',['كلمة مرور فقط','كلمة مرور ثم رمز يصل لهاتفك','بدون كلمة مرور'],1,'الخطوتان معاً تعنيان حماية أكثر لحسابك.'],['هل نشارك كلمة المرور مع أصدقائنا؟',['نعم دائماً','لا، هي سر خاص بنا','نكتبها على السبورة'],1,'كلمة المرور سر شخصي، ومشاركتها قد تعرّض حسابك للخطر.'],['البصمة أو الوجه في الهاتف أمثلة على؟',['التشفير فقط','المصادقة','الرسم'],1,'البصمة والوجه طريقتان للتأكد من أنك أنت.'],['الرسالة المشفّرة تبدو لمن لا يملك المفتاح؟',['رموزاً غير مفهومة','واضحة تماماً','صورة'],0,'هذا هو هدف التشفير: أن تبدو الرسالة بلا معنى.']],
+[['ما وظيفة الجدار الناري؟',['منع الدخول غير المسموح للشبكة','زيادة سرعة الطباعة','حفظ الصور'],0,'الجدار الناري يشبه حارس البوابة: يسمح للمسموح ويمنع الباقي.'],['الشبكة هي؟',['برنامج رسم','أجهزة متصلة ببعضها','لعبة'],1,'الشبكة تربط الحاسبات والهواتف لتتبادل البيانات.'],['الحماية متعددة الطبقات تعني؟',['وسيلة حماية واحدة','لا حماية','أكثر من وسيلة حماية معاً'],2,'إذا فشلت طبقة تحميك الطبقة التي بعدها.'],['الـ VPN يوفّر؟',['شاشة أكبر','اتصالاً آمناً مشفّراً','ذاكرة أكثر'],1,'الـ VPN يشبه نفقاً خاصاً تمر فيه بياناتك بأمان.'],['كيف نحمي شبكة الواي فاي في البيت؟',['نضع كلمة مرور قوية','نتركها بدون كلمة مرور','نكتب كلمة المرور على الباب'],0,'كلمة المرور القوية تمنع الغرباء من الدخول.'],['ماذا نفعل بتحديثات البرامج؟',['نثبتها لأنها تصلح الثغرات','نؤجلها دائماً','نحذفها'],0,'التحديثات تغلق الثغرات التي قد يستغلها المخترقون.'],['أي رابط أكثر أماناً؟',['لا فرق','http://','https://'],2,'حرف s يعني أن الاتصال مشفّر.'],['ماذا نفعل بالروابط المجهولة؟',['نفتحها فوراً','نرسلها للجميع','لا نفتحها ونسأل المعلم'],2,'الروابط المجهولة قد تكون فخاً للاختراق.']],
+[['ما أول خطوة عند ملاحظة مشكلة؟',['نتجاهلها','نخبر المسؤول فوراً','نحذف الملفات'],1,'الإبلاغ السريع يمنع تفاقم المشكلة.'],['ما هو العزل؟',['فصل الجهاز المصاب عن الشبكة','حذف الجهاز','تنظيف الشاشة'],0,'العزل يمنع انتقال المشكلة لباقي الأجهزة.'],['النسخ الاحتياطي يفيد في؟',['زيادة الضوضاء','تغيير الاسم','استرجاع الملفات عند ضياعها'],2,'النسخة المحفوظة تعيد لنا ملفاتنا بعد المشكلة.'],['الحادث الأمني هو؟',['أمر يهدد الأجهزة أو البيانات','هدية','لون جديد'],0,'هو أي شيء غير عادي يضر بأمان الأجهزة أو البيانات.'],['بعد حل المشكلة ماذا نفعل؟',['ننسى ما حدث','نكتب ما حدث وما تعلمناه','نغلق المدرسة'],1,'التوثيق يساعدنا ألا نكرر الخطأ.'],['من نخبر عند ظهور رسالة غريبة؟',['أي شخص في الشارع','المعلم أو المسؤول','لا أحد'],1,'المسؤول يعرف الخطوات الصحيحة للتصرف.'],['ما الترتيب الصحيح للاستجابة؟',['نبلّغ ثم نعزل ثم نسترجع','نسترجع ثم نتجاهل','نعزل ثم ننسى'],0,'نبلّغ أولاً ثم نعزل لمنع الانتشار ثم نسترجع.'],['لماذا نجهّز خطة استجابة قبل الحادث؟',['لنتصرف بهدوء وبسرعة','لا فائدة منها','لنتأخر'],0,'الخطة الجاهزة تجعلنا نعرف ماذا نفعل بدون ارتباك.']]];
+const XT=[[['فك التشفير','إعادة الرسالة لشكلها الأصلي بالمفتاح'],['المصادقة الثنائية','التحقق بخطوتين لحماية الحساب']],[['التحديث','تصليح الثغرات في البرامج'],['https','اتصال مشفّر بين المتصفح والموقع']],[['التوثيق','كتابة ما حدث لنتعلم منه'],['خطة الاستجابة','خطوات جاهزة نتبعها عند المشكلة']]];
+function dataFor(n){n=n.trim();if(n==='كل الدروس')return{n,goals:[],terms:LESSONS.flatMap((l,i)=>l.terms.concat(XT[i]).slice(0,3)),q:QS.flatMap(a=>a.slice(0,4))};const i=LESSONS.findIndex(l=>l.n===n);if(i>=0)return{n,goals:LESSONS[i].goals,terms:LESSONS[i].terms.concat(XT[i]),q:QS[i]};return{n,goals:[],terms:[[n,'موضوع الدرس الأساسي'],['المثال','شيء يوضح الفكرة'],['التطبيق','استخدام الفكرة عملياً'],['المراجعة','تذكّر ما تعلمناه']],q:[['موضوع درسنا اليوم هو؟',[n,'الرسم','الرياضة'],0,'هذا هو عنوان الدرس الذي نتعلمه.'],['المثال يساعدنا على؟',['فهم الفكرة','النوم','اللعب فقط'],0,'الأمثلة تجعل الفكرة أسهل.'],['بعد الدرس نقوم بـ؟',['المراجعة','الهروب','لا شيء'],0,'المراجعة تثبّت ما تعلمناه.']]}}
+function lessonPicker(id,btn,label){return`<div class="card"><b>اختر الدرس بضغطة واحدة:</b><div class="row" style="margin:8px 0">${LESSONS.map((l,i)=>`<button class="alt" onclick="pickL('${id}','${btn}',${i})">الدرس ${['الأول','الثاني','الثالث'][i]}: ${l.n}</button>`).join('')}${id!=='pl'?`<button class="alt" onclick="pickL('${id}','${btn}',-1)">📚 الدروس الثلاثة معاً</button>`:''}</div><label for="${id}"><b>أو اكتب اسم درس آخر</b></label><div class="row" style="margin-top:8px"><input type="text" id="${id}" value="${esc(window.sel&&!(id==='pl'&&window.sel==='كل الدروس')?window.sel:'')}" placeholder="اسم الدرس"><button onclick="${btn}();scrollOut()">${label}</button></div></div>`}
+function pickL(id,btn,i){$('#'+id).value=i<0?'كل الدروس':LESSONS[i].n;window[btn]();scrollOut()}
+function scrollOut(){const e=$('#out');if(e&&e.firstChild)e.scrollIntoView({block:'start'})}
+function plan(){$('#app').innerHTML=backBtn()+`<h2>📝 إنشاء خطة درس</h2>`+lessonPicker('pl','genPlan','✨ إنشاء الخطة')+`<div id="out"></div><div id="saved"></div>`;showSaved();if(window.sel&&window.sel!=='كل الدروس')genPlan()}
+function genExam(){const n=$('#el').value.trim();if(!n)return toast('اكتب اسم الدرس أولاً');window.sel=n;E={n,q:dataFor(n).q,i:0,s:0,w:[],ans:false};drawQ()}
+function drawQ(){const e=E;if(e.i>=e.q.length){const pct=Math.round(e.s/e.q.length*100);const a=ls.get('exams',[]);a.push({n:e.n,pct,t:Date.now()});ls.set('exams',a);$('#out').innerHTML=`<div class="card" style="text-align:center"><h2>${'⭐'.repeat(Math.max(1,Math.round(pct/34)))} أحسنت!</h2><p>نتيجتك ${e.s} من ${e.q.length} (${pct}%)</p><p class="mut">تم حفظ النتيجة في التقارير ✓</p><button onclick="genExam()">🔁 إعادة الاختبار</button></div>`+(e.w.length?`<div class="card"><h3>📖 نراجع معاً</h3>${e.w.map(q=>`<div class="stg"><p><b>${esc(q[0])}</b></p><p>✅ الإجابة الصحيحة: ${esc(q[1][q[2]])}</p><p>💡 ${esc(q[3]||'')}</p></div>`).join('')}</div>`:`<div class="card"><p>🌟 كل إجاباتك صحيحة!</p></div>`);return}
+const q=e.q[e.i];$('#out').innerHTML=`<div class="card"><div class="bar"><i style="width:${Math.round(e.i/e.q.length*100)}%"></i></div><p class="mut">سؤال ${e.i+1} من ${e.q.length}</p><h3>${esc(q[0])}</h3>${q[1].map((o,k)=>`<button class="opt" onclick="ansQ(${k},this)">${esc(o)}</button>`).join('')}<div id="fb"></div></div>`;e.ans=false}
+function ansQ(k,b){if(E.ans)return;E.ans=true;const q=E.q[E.i],ok=k===q[2];document.querySelectorAll('.opt')[q[2]].classList.add('good');let h;if(ok){E.s++;h=`<div class="stg dn"><b>ممتاز! إجابة صحيحة 🌟</b><p>💡 ${esc(q[3]||'')}</p></div>`}else{b.classList.add('soft');E.w.push(q);h=`<div class="stg"><b>لا بأس، المحاولة جزء من التعلم 💙</b><p>✅ الإجابة الصحيحة: ${esc(q[1][q[2]])}</p><p>💡 ${esc(q[3]||'')}</p></div>`}$('#fb').innerHTML=h+`<button onclick="nextQ()">${E.i+1<E.q.length?'السؤال التالي':'عرض النتيجة'}</button>`}
+function nextQ(){E.i++;drawQ()}
+const BA=`<button class="alt" onclick="go('act')">🧩 فتح النشاط</button>`,BB=`<button class="alt" onclick="breathe()">🫧 تنفس معي</button>`,BE=`<button class="alt" onclick="go('exam')">✅ فتح الاختبار</button>`;
+const PLANS=[[
+['التهيئة','5','يرحب بالطلاب ويعرض الجدول المصوّر ويقول: «اليوم نتعلم كيف نحمي أسرارنا».','يشير إلى صورة بداية الحصة وينتظر دوره بهدوء.','جدول مصوّر + بطاقة «الآن / ثم»'],
+['التمهيد: القفل والمفتاح','5','يعرض صورة قفل ومفتاح ويسأل: «ماذا يحدث لو ضاع مفتاح الباب؟».','يجيب بالكلام أو باختيار صورة الجواب.','صور القفل والمفتاح + فيديو قصير (من قسم المحتوى)'],
+['الشرح الأول: التشفير','8','يكتب رسالة قصيرة ويشفّرها بتغيير كل حرف إلى الحرف التالي على اللوحة، ثم يشرح المفتاح وفك التشفير.','يفك كلمة مشفّرة قصيرة باستخدام جدول الحروف.','جدول حروف مطبوع + بطاقات «مشفّر / غير مشفّر»'],
+['الشرح الثاني: المصادقة وكلمة المرور','8','يشرح أن المصادقة تعني «من أنت؟» مع أمثلة (كلمة مرور، بصمة، رمز بالهاتف) ويقارن بين كلمة مرور ضعيفة وقوية.','يصنف بطاقات كلمات المرور إلى «قوية» و«ضعيفة».','بطاقات كلمات مرور + صور بصمة ووجه'],
+['النشاط التفاعلي','8','يشغّل نشاط المطابقة أو صح/خطأ لمصطلحات التشفير.','يطابق المصطلح بمعناه على الشاشة.',BA],
+['استراحة هادئة','3','يتيح ركن الهدوء ويتجنب أي مثيرات.','يتنفس ببطء أو يختار نشاطاً مريحاً.',BB],
+['التقويم والختام','8','يقدم اختباراً قصيراً عن التشفير والمصادقة ثم يعزز كل طالب ويعلن الواجب.','يجيب عن الأسئلة ثم يختار مكافأته.',BE]],
+[
+['التهيئة','5','يرحب بالطلاب ويعرض الجدول المصوّر ويقول: «اليوم نتعلم كيف نحمي الشبكة».','يشير إلى صورة بداية الحصة ويجلس في مكانه.','جدول مصوّر + بطاقة «الآن / ثم»'],
+['التمهيد: بوابة المدرسة وحارسها','5','يعرض صورة بوابة المدرسة ويسأل: «من يمنع الغرباء من الدخول؟».','يجيب بالكلام أو بالإشارة إلى الحارس.','صورة البوابة والحارس'],
+['الشرح الأول: ما الشبكة؟','7','يرسم أجهزة (حاسب، هاتف، طابعة) متصلة بخطوط مع راوتر في المنتصف ويشرح فكرة تبادل البيانات.','يوصل بين صور الأجهزة والراوتر على لوحة الشبكة.','لوحة شبكة + بطاقات أجهزة مصوّرة'],
+['الشرح الثاني: الجدار الناري والحماية المتعددة','9','يشبّه الجدار الناري ببوابة المدرسة، ثم بباب الفصل، ثم بخزانة الكتب ليشرح الحماية على طبقات، ويذكر الـ VPN.','يرتب بطاقات الطبقات من البوابة إلى الخزانة.','بطاقات البوابة والفصل والخزانة + العرض التقديمي'],
+['النشاط التفاعلي','8','يشغّل نشاط المطابقة بين الجدار الناري والشبكة ومعانيها.','يطابق المصطلح بمعناه على الشاشة.',BA],
+['استراحة هادئة','3','يتيح ركن الهدوء ويتجنب أي مثيرات.','يتنفس ببطء أو يختار نشاطاً مريحاً.',BB],
+['تطبيق عملي وتقويم','8','يعرض خطوات تأمين شبكة واي فاي المنزل (كلمة مرور قوية، تحديثات) ثم يقدم الاختبار القصير.','يعلّم الخطوات على قائمة التأمين ثم يجيب عن الأسئلة.',BE]],
+[
+['التهيئة','5','يرحب بالطلاب ويعرض الجدول المصوّر ويقول: «اليوم نتعلم ماذا نفعل عند حدوث مشكلة».','يشير إلى صورة بداية الحصة ويجلس في مكانه.','جدول مصوّر + بطاقة «الآن / ثم»'],
+['التمهيد: إنذار الحريق','5','يعرض مشهداً مصوّراً لإنذار حريق في المدرسة وكيف نتصرف بهدوء خطوة خطوة.','يرتب صور الإنذار الثلاث.','صور مسلسلة لخطوات الإخلاء'],
+['الشرح الأول: ما الحادث الأمني؟','7','يعرف الحادث الأمني بأمثلة من الحياة (رسالة غريبة، جهاز يتصرف بشكل غير معتاد، ضياع ملفات).','يصنف بطاقات المواقف إلى «حادث» و«عادي».','بطاقات مواقف مصوّرة'],
+['الشرح الثاني: خطوات الاستجابة','10','يشرح الخطوات الأربع بالترتيب: أبلّغ، أعزل، أسترجع، أوثّق — خطوة واحدة في كل بطاقة مرقمة.','يرتب البطاقات المرقمة ويكرر اسم كل خطوة.','بطاقات خطوات مرقمة + العرض التقديمي'],
+['النشاط التفاعلي','8','يشغّل نشاط «رتّب الخطوات» لخطوات الاستجابة.','يرتب الخطوات بالضغط عليها بالترتيب.',BA],
+['استراحة هادئة','3','يتيح ركن الهدوء ويتجنب أي مثيرات.','يتنفس ببطء أو يختار نشاطاً مريحاً.',BB],
+['تمثيل موقف وتقويم','7','يمثّل موقفاً (ظهرت رسالة غريبة على الجهاز) ويسأل «ماذا نفعل أولاً؟» ثم يقدم الاختبار القصير.','يشارك في تمثيل الموقف بالإشارة إلى الخطوة الأولى ثم يجيب عن الأسئلة.',BE]]];
+function planFor(n,tn){const i=LESSONS.findIndex(l=>l.n===n.trim());return i<0?null:PLANS[i]}
+function matFor(n){const i=LESSONS.findIndex(l=>l.n===n.trim());return i<0?'':['بطاقات القفل والمفتاح، جدول حروف التشفير، بطاقات كلمات المرور، شاشة عرض','لوحة شبكة، بطاقات أجهزة، صور البوابة والفصل والخزانة، شاشة عرض','بطاقات خطوات الاستجابة، صور إنذار الحريق، بطاقات مواقف، شاشة عرض'][i]}
+function hwFor(n){const i=LESSONS.findIndex(l=>l.n===n.trim());return i<0?'':['ابتكر مثالاً لكلمة مرور قوية (للتدريب فقط) واذكر لماذا هي قوية.','ارسم شبكة بسيطة لأجهزة بيتك وحدد أين يوضع الجدار الناري.','اكتب 4 خطوات تفعلها عند ظهور رسالة غريبة على جهازك.'][i]}
+const PLANS2=[[
+['افتح الصندوق السري','6','يعرض صندوقاً مقفلاً ومفتاحاً ويسأل: «ماذا يحدث لو ضاع المفتاح؟» ثم يعرض الجدول المصوّر.','يختار صورة تعبّر عن إجابته ويجلس في مكانه.','صندوق حقيقي أو صورة قفل ومفتاح + جدول مصوّر'],
+['لعبة الرسالة السرية','8','يكتب رسالة مشفّرة (كل حرف يصبح الحرف التالي) ويسأل: «هل تستطيعون قراءتها؟».','يحاول قراءة الرسالة ويلاحظ أنها غير مفهومة.','بطاقة رسالة مشفّرة + بطاقات «مشفّر / غير مشفّر»'],
+['فكّ الشفرة بالمفتاح','10','يشرح المفتاح وفك التشفير بجدول الحروف ثم يربطه بتشفير الرسائل في الهاتف.','يفك كلمة مشفّرة قصيرة حرفاً حرفاً.','جدول حروف مطبوع + عرض تقديمي'],
+['من أنت؟ المصادقة','8','يعرض بطاقات كلمات مرور (123456 مقابل Mk#92!tR7) وصور بصمة ووجه ورمز بالهاتف.','يضع كل كلمة مرور في صندوق «قوية» أو «ضعيفة».','بطاقات كلمات مرور + صور المصادقة'],
+['استراحة هادئة','3','يتيح ركن الهدوء.','يتنفس ببطء.',BB],
+['نشاط واختبار الشفرة','10','يشغّل نشاط المطابقة ثم اختباراً قصيراً عن التشفير والمصادقة.','يطابق المصطلحات ثم يجيب عن الأسئلة.',BA+' '+BE]],
+[
+['جولة في المدرسة','5','يعرض صورة بوابة المدرسة ويسأل: «من يمنع الغرباء من الدخول؟» مع الجدول المصوّر.','يشير إلى الحارس في الصورة.','صورة البوابة والحارس + بطاقة «الآن / ثم»'],
+['خريطة الشبكة','8','يرسم أجهزة (حاسب، هاتف، طابعة) متصلة براوتر في المنتصف ويشرح تبادل البيانات.','يوصّل صور الأجهزة بالراوتر على اللوحة.','لوحة شبكة + بطاقات أجهزة'],
+['حارس البوابة: الجدار الناري','8','يشبّه الجدار الناري بحارس المدرسة يسمح للمسموح فقط.','يصنف بطاقات «يدخل» و«ممنوع».','بطاقات أشخاص وبرامج + العرض التقديمي'],
+['طبقات الحماية','7','يشرح الحماية على طبقات: بوابة ثم باب الفصل ثم خزانة الكتب، ويذكر الـ VPN كنفق آمن.','يرتب بطاقات الطبقات من الخارج إلى الداخل.','بطاقات البوابة والفصل والخزانة'],
+['استراحة هادئة','3','يتيح ركن الهدوء.','يتنفس ببطء.',BB],
+['ابنِ شبكتك الآمنة','9','يشغّل نشاط المطابقة ثم يعرض خطوات تأمين واي فاي المنزل (كلمة مرور قوية، تحديثات).','يطابق المصطلحات ويعلّم خطوات التأمين على قائمة.',BA],
+['سؤال وجواب','5','يقدم اختباراً قصيراً عن الشبكات ويعزز كل إجابة.','يجيب عن الأسئلة بالاختيار.',BE]],
+[
+['من يساعدني؟','4','يعرض بطاقات أشخاص يساعدون (المعلم، المسؤول التقني، ولي الأمر) مع الجدول المصوّر.','يشير إلى من يثق به.','بطاقات أشخاص مصوّرة + بطاقة «الآن / ثم»'],
+['ماذا حدث؟ (مشهد مصوّر)','6','يعرض مشهداً: ظهرت رسالة غريبة على جهاز المدرسة ويسأل: «ماذا نفعل؟».','يختار صورة التصرف المناسب.','صور مشهد مسلسل'],
+['أعرف الحادث الأمني','6','يعرّف الحادث الأمني بأمثلة (رسالة غريبة، جهاز يتصرف بشكل غير معتاد).','يصنف المواقف «حادث» أو «عادي».','بطاقات مواقف'],
+['الخطوة الأولى: أبلّغ','6','يشرح لماذا نبلّغ فوراً وكيف نقول الجملة: «ظهرت رسالة غريبة».','يكرر الجملة للمعلم.','بطاقة جملة الإبلاغ'],
+['أعزل ثم أسترجع','8','يشرح فصل الجهاز المصاب عن الشبكة ثم استرجاع الملفات من النسخة الاحتياطية ثم توثيق ما حدث.','يرتب بطاقات الخطوات المرقمة.','بطاقات خطوات مرقمة + العرض التقديمي'],
+['استراحة هادئة','3','يتيح ركن الهدوء.','يتنفس ببطء.',BB],
+['نمثّل الموقف','8','يمثّل مع الطلاب موقفاً كاملاً ثم يشغّل نشاط «رتّب الخطوات».','يمثّل دوراً بسيطاً أو يرتب الخطوات على الشاشة.',BA],
+['ماذا تعلمنا؟','4','يقدم اختباراً قصيراً ويعزز كل طالب.','يجيب عن الأسئلة ويختار مكافأته.',BE]]];
+function planFor(n,tn){const i=LESSONS.findIndex(l=>l.n===n.trim());return i<0?null:PLANS2[i]}
+function infoFor(n){const i=LESSONS.findIndex(l=>l.n===n.trim());return i<0?'':['<p>💡 <b>الفكرة:</b> لغز الصندوق السري والشفرة</p><p>🎲 <b>أسلوب التدريس:</b> ألغاز محسوسة وبطاقات</p>','<p>💡 <b>الفكرة:</b> الشبكة كمدرسة لها بوابة وحارس</p><p>🎲 <b>أسلوب التدريس:</b> تشبيهات ورسم خريطة</p>','<p>💡 <b>الفكرة:</b> خطوات ثابتة نتبعها عند المشكلة</p><p>🎲 <b>أسلوب التدريس:</b> تمثيل أدوار ومشاهد مصوّرة</p>'][i]}
+go('home',true);
+</script>
+</body>
+</html>
